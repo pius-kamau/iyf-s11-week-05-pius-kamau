@@ -57,7 +57,7 @@ iyf-s11-week-05-pius-kamau/
 - Making the UI responsive and user-friendly
 
 ## Screenshots
-![To-Do List App](screenshot.png)
+![To-Do List App](shot.png)
 
 ## Live Demo
 [Not deployed]
