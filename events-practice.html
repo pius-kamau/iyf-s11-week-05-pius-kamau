@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Practice - Lesson 10</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .demo-section {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #1976D2;
+        }
+        
+        .btn-danger {
+            background: #ff4444;
+        }
+        
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+        
+        .btn-success {
+            background: #4CAF50;
+        }
+        
+        .btn-success:hover {
+            background: #45a049;
+        }
+        
+        .box {
+            padding: 20px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+        
+        .box:hover {
+            background: #f0f0f0;
+        }
+        
+        .counter-display {
+            font-size: 48px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        input {
+            padding: 10px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            width: 200px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        
+        .event-log {
+            background: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .success-message {
+            color: #4CAF50;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .task-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .task-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .task-item.completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .task-item .delete-btn {
+            background: #ff4444;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        .task-item .delete-btn:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Events Practice</h1>
+        
+        <!-- Task 10.1: Basic Events - Click Counter -->
+        <div class="demo-section">
+            <h2> Task 10.1: Click Counter</h2>
+            <div class="counter-display" id="counter-display">0</div>
+            <button onclick="increaseCounter()"> Increase</button>
+            <button onclick="decreaseCounter()"> Decrease</button>
+            <button class="btn-danger" onclick="resetCounter()"> Reset</button>
+        </div>
+
+        <!-- Task 10.2: Event Object & Keyboard -->
+        <div class="demo-section">
+            <h2> Task 10.2: Keyboard Shortcuts</h2>
+            <p>Try these shortcuts:</p>
+            <ul>
+                <li><strong>Ctrl + S</strong> - Show "Saved!"</li>
+                <li><strong>Escape</strong> - Clear all inputs</li>
+                <li><strong>Ctrl + Enter</strong> - Submit form</li>
+            </ul>
+            
+            <div class="box" id="keyboard-demo">
+                <h3>Press keys and see what happens!</h3>
+                <input type="text" id="key-input" placeholder="Type something...">
+                <div id="key-display">Key pressed: -</div>
+            </div>
+        </div>
+
+        <!-- Task 10.3: Event Bubbling & Delegation -->
+        <div class="demo-section">
+            <h2> Task 10.3: Event Delegation</h2>
+            <div id="grandparent" style="padding: 20px; background: #e3f2fd; border-radius: 5px;">
+                <strong>Grandparent</strong>
+                <div id="parent" style="padding: 15px; margin: 10px 0; background: #bbdefb; border-radius: 5px;">
+                    <strong>Parent</strong>
+                    <div id="child" style="padding: 10px; background: #90caf9; border-radius: 5px;">
+                        <strong>Child</strong>
+                        <button onclick="event.stopPropagation()">Click me (stops bubbling)</button>
+                    </div>
+                </div>
+            </div>
+            <div id="event-log" class="event-log">Click events will appear here...</div>
+            
+            <h3>Task List with Delegation</h3>
+            <input type="text" id="task-input" placeholder="Add a task...">
+            <button onclick="addTask()">Add Task</button>
+            <ul id="task-list" style="list-style: none; padding: 0; margin-top: 10px;">
+                <li class="task-item">Click me to complete</li>
+                <li class="task-item">Or click the X to delete</li>
+            </ul>
+        </div>
+
+        <!-- Task 10.4: Form Handling -->
+        <div class="demo-section">
+            <h2> Task 10.4: Form Validation</h2>
+            <form id="contact-form">
+                <div>
+                    <label>Name:</label>
+                    <input type="text" id="form-name" placeholder="Enter your name" required>
+                    <div id="name-error" class="error-message"></div>
+                </div>
+                <div>
+                    <label>Email:</label>
+                    <input type="email" id="form-email" placeholder="Enter your email" required>
+                    <div id="email-error" class="error-message"></div>
+                </div>
+                <div>
+                    <label>Message:</label>
+                    <input type="text" id="form-message" placeholder="Enter your message" required>
+                    <div id="message-error" class="error-message"></div>
+                </div>
+                <button type="submit">Submit Form</button>
+                <div id="form-success" class="success-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="events-practice.js"></script>
+</body>
+</html>
